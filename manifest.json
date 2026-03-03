@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "纯净阅读",
+  "version": "1.0.0",
+  "description": "网页文章纯净浏览与采集导出工具 - 提供沉浸式阅读体验，支持多种格式导出",
+  "author": "陆小马公众号 | blotemJ工作室",
+  "homepage_url": "https://mp.weixin.qq.com",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "纯净阅读"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["libs/Readability.min.js", "content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "options_page": "options/options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["reader/reader.html", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="陆小马公众号 | blotemJ工作室">
+    <title>纯净阅读 - 设置</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            color: #333;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: #888;
+        }
+        
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .form-hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #333;
+            background: #fff;
+            cursor: pointer;
+        }
+        
+        .form-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-range {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e9ecef;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .form-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+        
+        .range-value {
+            display: inline-block;
+            min-width: 40px;
+            text-align: center;
+            font-weight: 500;
+            color: #667eea;
+        }
+        
+        .range-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .range-row .form-range {
+            flex: 1;
+        }
+        
+        .btn-save {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .btn-save:hover {
+            opacity: 0.9;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .toast.show {
+            opacity: 1;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 12px;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>纯净阅读</h1>
+            <p>自定义您的阅读体验</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">阅读样式</div>
+            
+            <div class="form-group">
+                <label class="form-label">默认主题</label>
+                <select class="form-select" id="theme">
+                    <option value="light">浅色</option>
+                    <option value="sepia">护眼</option>
+                    <option value="dark">深色</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">默认字体</label>
+                <select class="form-select" id="fontFamily">
+                    <option value="sans">默认字体</option>
+                    <option value="serif">宋体</option>
+                    <option value="mono">等宽字体</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">默认字号</label>
+                <div class="range-row">
+                    <input type="range" class="form-range" id="fontSize" min="12" max="32" value="18">
+                    <span class="range-value" id="fontSizeValue">18px</span>
+                </div>
+                <p class="form-hint">可在阅读模式中随时调整</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">导出设置</div>
+            
+            <div class="form-group">
+                <label class="form-label">默认导出格式</label>
+                <select class="form-select" id="defaultFormat">
+                    <option value="markdown">Markdown</option>
+                    <option value="pdf">PDF</option>
+                    <option value="html">HTML</option>
+                    <option value="txt">TXT</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title">数据管理</div>
+            
+            <div class="form-group">
+                <label class="form-label">采集历史</label>
+                <p class="form-hint" id="historyCount">当前已有 0 条采集记录</p>
+                <button class="btn-save" id="btnClearHistory" style="margin-top: 12px; background: #dc3545;">
+                    清空采集历史
+                </button>
+            </div>
+        </div>
+        
+        <button class="btn-save" id="btnSave">保存设置</button>
+        
+        <div class="footer">
+            <p>纯净阅读 v1.0.0 | 版权所有 © 2026 <a href="https://mp.weixin.qq.com" target="_blank">陆小马公众号</a> | blotemJ工作室</p>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast">设置已保存</div>
+    
+    <script src="options.js"></script>
+</body>
+</html>
